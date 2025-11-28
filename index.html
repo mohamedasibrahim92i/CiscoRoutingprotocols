@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCNA Routing Protocols Guide | Mohamed Ibrahim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.wrap/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-green: #0a3d2e;
+            --medium-green: #1a5a44;
+            --light-green: #2d7a5d;
+            --accent-green: #4caf50;
+            --text-light: #e0f7e7;
+            --text-dim: #a8d8c3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #072a1f 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        
+        .header {
+            background: rgba(10, 61, 46, 0.9);
+            padding: 1.5rem 0;
+            border-bottom: 2px solid var(--accent-green);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-green), #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--text-dim);
+        }
+        
+        .protocol-card {
+            background: rgba(26, 90, 68, 0.7);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .protocol-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .protocol-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(168, 216, 195, 0.3);
+        }
+        
+        .protocol-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+            color: var(--accent-green);
+        }
+        
+        .protocol-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .protocol-type {
+            background: var(--light-green);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        .protocol-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        
+        .detail-item {
+            background: rgba(45, 122, 93, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-green);
+        }
+        
+        .detail-title {
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 0.4rem;
+            font-size: 1.1rem;
+        }
+        
+        .detail-value {
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+        
+        .contact-section {
+            background: rgba(26, 90, 68, 0.8);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+        
+        .contact-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(to right, var(--accent-green), #81c784);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(45, 122, 93, 0.3);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: rgba(76, 175, 80, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.4rem;
+            color: var(--accent-green);
+        }
+        
+        .linkedin-post {
+            background: rgba(26, 90, 68, 0.8);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+        
+        .linkedin-post h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-green);
+            text-align: center;
+        }
+        
+        .post-content {
+            background: rgba(10, 61, 46, 0.7);
+            padding: 1.8rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--accent-green);
+        }
+        
+        .post-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .post-content .highlight {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+        
+        .cta-button {
+            display: block;
+            width: fit-content;
+            margin: 2rem auto 0;
+            padding: 0.8rem 2.5rem;
+            background: linear-gradient(to right, var(--accent-green), #2e7d32);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, #2e7d32, var(--accent-green));
+        }
+        
+        .protocol-versions {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+        
+        .protocol-versions li {
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .protocol-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h2 class="text-center" style="color: var(--accent-green);"><i class="fas fa-network-wired"></i> CCNA Routing Protocols Mastery</h2>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Comprehensive Guide to CCNA Routing Protocols</h1>
+            <p>Interactive deep-dive into RIP, EIGRP, OSPF, IS-IS, and BGP with all specifications, features, and characteristics you need for your CCNA certification.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- IS-IS Protocol -->
+        <div class="protocol-card">
+            <div class="protocol-header">
+                <div class="protocol-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="protocol-title">IS-IS <span class="protocol-type">Link-State</span></h3>
+            </div>
+            <div class="protocol-details">
+                <div class="detail-item">
+                    <div class="detail-title">Type & Algorithm</div>
+                    <div class="detail-value">Link-State protocol using Dijkstra's SPF algorithm</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Metric</div>
+                    <div class="detail-value">Default metric is cost (administratively configurable)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Convergence</div>
+                    <div class="detail-value">Fast convergence through partial SPF calculations</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Scalability</div>
+                    <div class="detail-value">Highly scalable for large ISP backbones</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Areas</div>
+                    <div class="detail-value">Two-level hierarchy: Level 1 (intra-area) and Level 2 (inter-area)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">IP Support</div>
+                    <div class="detail-value">Originally designed for CLNS, but supports IP through Integrated IS-IS</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIP Protocol -->
+        <div class="protocol-card">
+            <div class="protocol-header">
+                <div class="protocol-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3 class="protocol-title">RIP <span class="protocol-type">Distance Vector</span></h3>
+            </div>
+            <div class="protocol-details">
+                <div class="detail-item">
+                    <div class="detail-title">Versions</div>
+                    <div class="detail-value">
+                        <ul class="protocol-versions">
+                            <li><strong>RIPv1:</strong> Classful, no VLSM support, broadcasts</li>
+                            <li><strong>RIPv2:</strong> Classless, supports VLSM, multicasts, authentication</li>
+                            <li><strong>RIPng:</strong> IPv6 version of RIPv2</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Algorithm</div>
+                    <div class="detail-value">Bellman-Ford algorithm</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Metric</div>
+                    <div class="detail-value">Hop count (max 15 hops, 16 = unreachable)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Timers</div>
+                    <div class="detail-value">Update: 30s, Invalid: 180s, Holddown: 180s, Flush: 240s</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Limitations</div>
+                    <div class="detail-value">Slow convergence, small network size (15 hops max)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Features</div>
+                    <div class="detail-value">Split horizon, poison reverse, triggered updates</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EIGRP Protocol -->
+        <div class="protocol-card">
+            <div class="protocol-header">
+                <div class="protocol-icon">
+                    <i class="fas fa-sitemap"></i>
+                </div>
+                <h3 class="protocol-title">EIGRP <span class="protocol-type">Advanced DV</span></h3>
+            </div>
+            <div class="protocol-details">
+                <div class="detail-item">
+                    <div class="detail-title">Type</div>
+                    <div class="detail-value">Enhanced Interior Gateway Routing Protocol (Cisco proprietary)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Algorithm</div>
+                    <div class="detail-value">DUAL (Diffusing Update Algorithm)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Metric</div>
+                    <div class="detail-value">Composite metric: Bandwidth, Delay, Reliability, Load, MTU (K-values)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Tables</div>
+                    <div class="detail-value">Neighbor, Topology, Routing tables</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Convergence</div>
+                    <div class="detail-value">Very fast (sub-second) with feasible successors</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Features</div>
+                    <div class="detail-value">VLSM support, route summarization, unequal-cost load balancing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OSPF Protocol -->
+        <div class="protocol-card">
+            <div class="protocol-header">
+                <div class="protocol-icon">
+                    <i class="fas fa-signal"></i>
+                </div>
+                <h3 class="protocol-title">OSPF <span class="protocol-type">Link-State</span></h3>
+            </div>
+            <div class="protocol-details">
+                <div class="detail-item">
+                    <div class="detail-title">Versions</div>
+                    <div class="detail-value">
+                        <ul class="protocol-versions">
+                            <li><strong>OSPFv2:</strong> For IPv4 networks</li>
+                            <li><strong>OSPFv3:</strong> For IPv6 networks</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Algorithm</div>
+                    <div class="detail-value">Dijkstra's SPF algorithm</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Metric</div>
+                    <div class="detail-value">Cost = Reference Bandwidth / Interface Bandwidth</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Areas</div>
+                    <div class="detail-value">Hierarchical design: Backbone (Area 0), Standard, Stub, Totally Stubby, NSSA</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">DR/BDR</div>
+                    <div class="detail-value">Designated Router/Backup DR for multi-access networks</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">LSA Types</div>
+                    <div class="detail-value">1-7 types for different network information</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BGP Protocol -->
+        <div class="protocol-card">
+            <div class="protocol-header">
+                <div class="protocol-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3 class="protocol-title">BGP <span class="protocol-type">Path Vector</span></h3>
+            </div>
+            <div class="protocol-details">
+                <div class="detail-item">
+                    <div class="detail-title">Type</div>
+                    <div class="detail-value">Exterior Gateway Protocol (EGP) for inter-AS routing</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Versions</div>
+                    <div class="detail-value">BGP-4 (current standard with CIDR and VLSM support)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Algorithm</div>
+                    <div class="detail-value">Path vector using attributes (not distance-based)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Metric</div>
+                    <div class="detail-value">Attributes: AS_PATH, NEXT_HOP, LOCAL_PREF, MED, WEIGHT</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Sessions</div>
+                    <div class="detail-value">eBGP (external AS), iBGP (internal AS)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Scalability</div>
+                    <div class="detail-value">Designed for Internet-scale routing with policy control</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="contact-header">
+                <h2>Want the Entire CCNA Syllabus?</h2>
+                <p>Personalized training with expert guidance - limited seats available!</p>
+            </div>
+            <div class="contact-grid">
+                    </div>
+                    <div>
+                       
+                    </div>
+                </div>
+                <div class="contact-item">
+    <div class="contact-icon">
+        <i class="fas fa-user"></i>
+    </div>
+    <div>
+        <div style="font-weight: 600;">
+            <a href="https://www.linkedin.com/in/mohamedasibrahim/" target="_blank" style="color: var(--accent-green); text-decoration: none;">Mohamed Ibrahim</a>
+        </div>
+        <div>Tech Lead & Network Infrastructure Engineer</div>
+    </div>
+</div>
+<div class="contact-item">
+    <div class="contact-icon">
+        <i class="fas fa-phone"></i>
+    </div>
+    <div>
+        <div style="font-weight: 600;">Phone</div>
+        <div><a href="wa.me/+601127246607" style="color: var(--text-dim); text-decoration: none;">+60 11-2724 6607</a></div>
+    </div>
+</div>
+<div class="contact-item">
+    <div class="contact-icon">
+        <i class="fas fa-envelope"></i>
+    </div>
+    <div>
+        <div style="font-weight: 600;">Email</div>
+        <div><a href="mailto:mohamed.a.s.ibrahim.9.2.i@gmail.com" style="color: var(--text-dim); text-decoration: none;">mohamed.a.s.ibrahim.9.2.i@gmail.com</a></div>
+    </div>
+</div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">SuperProf</div>
+                        <div><a href="https://www.superprof.com.my/master-computer-networks-with-year-isp-expert-fun-real-world-tutoring-that-turns-beginners-into-certified-network-pros.html" style="color: var(--text-dim); text-decoration: none;">Book your Limited seats for December on SuperProf</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LinkedIn Promotional Post -->
+        <section class="linkedin-post">
+           
+
+        <div class="footer">
+            <p>Created by Mohamed Ibrahim | Tech Lead & Network Infrastructure Engineer | © 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactive effect for protocol cards
+        document.querySelectorAll('.protocol-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
